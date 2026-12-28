@@ -261,7 +261,9 @@ export function EnquiryForm({
             id="service"
             required
             value={service}
-            onChange={(e) => setService(e.target.value)}
+            onChange={(e) =>
+              setService(e.target.value as (typeof ENQUIRY_SERVICES)[number])
+            }
             className={inputClass}
           >
             {ENQUIRY_SERVICES.map((item) => (
