@@ -14,17 +14,33 @@ interface EnquiryFormProps {
   compact?: boolean;
 }
 
+const SERVICE_ALIAS_MAP: Record<string, (typeof ENQUIRY_SERVICES)[number]> = {
+  "Flight Ticketing": "Flight Booking",
+  "Visa Assistance": "Oman Visa",
+  "Hotel Reservations": "Hotel Booking",
+  "Tour Packages": "Oman Tour",
+  "Airport Transfers": "Airport Transfer",
+  "Umrah & Hajj Travel": "Umrah",
+};
+
+function resolveInitialService(
+  value: string
+): (typeof ENQUIRY_SERVICES)[number] {
+  if (
+    ENQUIRY_SERVICES.includes(value as (typeof ENQUIRY_SERVICES)[number])
+  ) {
+    return value as (typeof ENQUIRY_SERVICES)[number];
+  }
+  return SERVICE_ALIAS_MAP[value] || "Oman Tour";
+}
+
 export function EnquiryForm({
-  defaultService = "Tour Packages",
+  defaultService = "Oman Tour",
   defaultDestination = "",
   packageTitle = "",
   compact = false,
 }: EnquiryFormProps) {
-  const initialService = ENQUIRY_SERVICES.includes(
-    defaultService as (typeof ENQUIRY_SERVICES)[number]
-  )
-    ? defaultService
-    : "Oman Tour";
+  const initialService = resolveInitialService(defaultService);
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -38,6 +54,7 @@ export function EnquiryForm({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [wasStored, setWasStored] = useState(true);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -70,6 +87,7 @@ export function EnquiryForm({
         return;
       }
 
+      setWasStored(Boolean(data?.stored));
       setSubmitted(true);
     } catch {
       setError(
@@ -82,20 +100,25 @@ export function EnquiryForm({
 
   if (submitted) {
     const whatsappFollowUp = buildWhatsAppUrl(
-      `Hello Royal Mumtaz Tour & Travel, I just submitted an enquiry for ${service}${
+      `Hello Royal Mumtaz Tour & Travel, I would like to enquire about ${service}${
         packageTitle ? ` (${packageTitle})` : ""
-      }. My name is ${fullName}.`
+      }.\nName: ${fullName}\nPhone: ${phone}${
+        destination ? `\nDestination: ${destination}` : ""
+      }${travelDate ? `\nTravel Date: ${travelDate}` : ""}\nTravellers: ${travellers}${
+        requirements ? `\nNotes: ${requirements}` : ""
+      }`
     );
 
     return (
       <div className="bg-white border border-champagne/40 p-8 sm:p-10 text-center space-y-5">
         <CheckCircle2 className="w-10 h-10 text-champagne mx-auto" />
         <h3 className="font-editorial text-3xl text-midnight">
-          Thank You for Your Enquiry
+          {wasStored ? "Thank You for Your Enquiry" : "Enquiry Ready to Send"}
         </h3>
         <p className="text-sm text-charcoal/75 max-w-md mx-auto leading-relaxed">
-          We have received your request. For a faster response, you may also
-          continue the conversation with our team on WhatsApp.
+          {wasStored
+            ? "We have received your request. For a faster response, you may also continue the conversation with our team on WhatsApp."
+            : "Your enquiry details are validated and formatted. Please tap below to send them directly to our travel desk on WhatsApp for an immediate response."}
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <a
@@ -105,7 +128,7 @@ export function EnquiryForm({
             className="inline-flex items-center gap-2 px-6 py-3 bg-midnight text-champagne text-xs tracking-[0.16em] uppercase font-medium hover:bg-royal transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
-            Continue on WhatsApp
+            {wasStored ? "Continue on WhatsApp" : "Send via WhatsApp"}
           </a>
           <button
             type="button"
@@ -153,35 +176,6 @@ export function EnquiryForm({
           {error}
         </div>
       )}
-
-      <div>
-        <label htmlFor="service" className={labelClass}>
-          Quick Select Service *
-        </label>
-        <div className="flex flex-wrap gap-2 mb-3">
-          {[
-            "Flight Booking",
-            "Oman Visa",
-            "UAE Visa",
-            "Oman Tour",
-            "Kerala Tour",
-            "Umrah",
-          ].map((quick) => (
-            <button
-              key={quick}
-              type="button"
-              onClick={() => setService(quick as (typeof ENQUIRY_SERVICES)[number])}
-              className={`px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase transition-all active:scale-95 ${
-                service === quick
-                  ? "bg-midnight text-champagne font-medium"
-                  : "bg-ivory border border-midnight/15 text-charcoal/80 hover:border-champagne"
-              }`}
-            >
-              {quick}
-            </button>
-          ))}
-        </div>
-      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>

@@ -91,6 +91,7 @@ export const SERVICES: ServiceItem[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80",
     whatsappLabel: "Flight Ticketing",
+    enquiryService: "Flight Booking",
   },
   {
     id: "visa-assistance",
@@ -110,6 +111,7 @@ export const SERVICES: ServiceItem[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
     whatsappLabel: "Visa Assistance",
+    enquiryService: "Oman Visa",
   },
   {
     id: "hotel-reservations",
@@ -128,6 +130,7 @@ export const SERVICES: ServiceItem[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
     whatsappLabel: "Hotel Reservations",
+    enquiryService: "Hotel Booking",
   },
   {
     id: "tour-packages",
@@ -147,6 +150,7 @@ export const SERVICES: ServiceItem[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
     whatsappLabel: "Tour Packages",
+    enquiryService: "Oman Tour",
   },
   {
     id: "airport-transfers",
@@ -165,6 +169,7 @@ export const SERVICES: ServiceItem[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80",
     whatsappLabel: "Airport Transfers",
+    enquiryService: "Airport Transfer",
   },
   {
     id: "umrah-hajj",
@@ -182,22 +187,26 @@ export const SERVICES: ServiceItem[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=80",
     whatsappLabel: "Umrah & Hajj Travel",
+    enquiryService: "Umrah",
   },
   {
     id: "travel-insurance",
     slug: "travel-insurance",
     title: "Travel Insurance",
     shortDescription:
-      "Travel insurance assistance to help you prepare with added peace of mind before departure.",
+      "Worldwide Coverage Available | USA & Canada Coverage Included · Competitive Premium Rates | Fast Policy Issuance.",
     description:
-      "Prepare confidently for your domestic or international trip with travel insurance assistance suited to your itinerary and travel requirements.",
+      "Prepare confidently for your domestic or international trip with travel insurance assistance — Worldwide Coverage Available, USA & Canada Coverage Included, Competitive Premium Rates, and Fast Policy Issuance.",
     highlights: [
-      "Travel insurance assistance",
-      "Support for domestic and international travel",
+      "Worldwide Coverage Available",
+      "USA & Canada Coverage Included",
+      "Competitive Premium Rates",
+      "Fast Policy Issuance",
     ],
     imageUrl:
       "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80",
     whatsappLabel: "Travel Insurance",
+    enquiryService: "Travel Insurance",
   },
 ];
 
@@ -276,8 +285,7 @@ export const DEMO_PACKAGES: TravelPackage[] = [
       "An illustrative holiday outline showcasing Oman travel planning, hotel coordination, and airport transfer arrangements.",
     overview:
       "This is a demonstration package listing to showcase how Oman holiday packages appear on the website. Final itineraries, accommodation options, food facilities, and pricing are confirmed individually upon enquiry.",
-    image_url:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1400&q=80",
+    image_url: "/oman-discovery.jpg",
     inclusions: [
       "Enquiry-based itinerary planning",
       "Hotel reservation assistance",

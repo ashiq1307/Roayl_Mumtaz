@@ -67,10 +67,18 @@ export default async function DestinationsPage() {
                 </p>
                 <div className="pt-4 flex flex-wrap gap-3">
                   <Link
-                    href={`/packages?destination=${encodeURIComponent(dest.name)}`}
+                    href={
+                      dest.region === "India"
+                        ? "/contact?service=India%20Tour"
+                        : dest.region === "International"
+                          ? "/contact?service=International%20Tour"
+                          : `/packages?destination=${encodeURIComponent(dest.name)}`
+                    }
                     className="inline-flex items-center gap-2 px-5 py-3 border border-midnight/20 text-midnight text-xs tracking-[0.16em] uppercase font-medium hover:border-midnight transition-colors"
                   >
-                    Explore Packages
+                    {dest.region === "India" || dest.region === "International"
+                      ? "Contact Us"
+                      : "Explore Packages"}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <a

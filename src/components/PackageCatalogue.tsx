@@ -18,7 +18,7 @@ function formatPrice(price: number | null, currency: string) {
   return `${currency} ${num.toLocaleString("en-US")}`;
 }
 
-const CATEGORIES = ["All", "Oman", "Kerala", "India", "International", "Pilgrimage"];
+const CATEGORIES = ["All", "Oman", "Kerala", "Pilgrimage"];
 
 export function PackageCatalogue({
   packages,
@@ -63,7 +63,18 @@ export function PackageCatalogue({
             <button
               key={cat}
               type="button"
-              onClick={() => setCategory(cat)}
+              onClick={() => {
+                setCategory(cat);
+                if (
+                  cat !== "All" &&
+                  ["oman", "kerala", "india", "international"].includes(
+                    search.trim().toLowerCase()
+                  ) &&
+                  search.trim().toLowerCase() !== cat.toLowerCase()
+                ) {
+                  setSearch("");
+                }
+              }}
               className={`px-4 py-2 text-[11px] tracking-[0.16em] uppercase transition-colors ${
                 category === cat
                   ? "bg-midnight text-champagne font-medium"

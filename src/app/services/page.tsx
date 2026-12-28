@@ -91,7 +91,7 @@ export default function ServicesPage() {
                       Enquire on WhatsApp
                     </a>
                     <Link
-                      href={`/contact?service=${encodeURIComponent(service.whatsappLabel)}`}
+                      href={`/contact?service=${encodeURIComponent(service.enquiryService)}`}
                       className="inline-flex items-center justify-center px-6 py-3 border border-midnight/20 text-midnight text-xs tracking-[0.16em] uppercase font-medium hover:border-midnight transition-colors"
                     >
                       Enquiry Form

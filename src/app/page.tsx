@@ -15,14 +15,9 @@ import {
   BUSINESS,
   HERO_IMAGE,
   SERVICES,
-  buildPackageWhatsAppUrl,
   buildWhatsAppUrl,
 } from "@/lib/constants";
-import {
-  formatPackagePrice,
-  getPublishedDestinations,
-  getPublishedPackages,
-} from "@/lib/data";
+import { getPublishedDestinations } from "@/lib/data";
 import { SiteShell } from "@/components/SiteShell";
 import { Reveal } from "@/components/Reveal";
 
@@ -70,12 +65,8 @@ const WHY_CHOOSE_ITEMS = [
 ];
 
 export default async function HomePage() {
-  const [destinations, packages] = await Promise.all([
-    getPublishedDestinations(),
-    getPublishedPackages(),
-  ]);
+  const destinations = await getPublishedDestinations();
 
-  const featuredPackages = packages.filter((p) => p.is_featured).slice(0, 3);
   const featuredDestinations = destinations.slice(0, 4);
 
   return (
@@ -214,12 +205,12 @@ export default async function HomePage() {
                     enquiries.
                   </p>
                 </div>
-                <div className="bg-white border border-midnight/10 p-6 sm:p-7 space-y-2 h-full flex flex-col">
+                <div className="bg-midnight text-white border border-midnight p-6 sm:p-7 space-y-2 h-full flex flex-col">
                   <Sparkles className="w-5 h-5 text-champagne" />
-                  <h3 className="font-editorial text-2xl text-midnight">
+                  <h3 className="font-editorial text-2xl text-white">
                     Umrah &amp; Hajj
                   </h3>
-                  <p className="text-xs text-charcoal/70 leading-relaxed">
+                  <p className="text-xs text-white/75 leading-relaxed">
                     Considerate pilgrimage travel arrangements and ongoing
                     booking support.
                   </p>
@@ -323,10 +314,17 @@ export default async function HomePage() {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredDestinations.map((dest, idx) => (
+            {featuredDestinations.map((dest, idx) => {
+              const href =
+                dest.region === "India"
+                  ? "/contact?service=India%20Tour"
+                  : dest.region === "International"
+                    ? "/contact?service=International%20Tour"
+                    : `/packages?destination=${encodeURIComponent(dest.name)}`;
+              return (
               <Reveal key={dest.id} delay={idx * 0.06}>
                 <Link
-                  href={`/packages?destination=${encodeURIComponent(dest.name)}`}
+                  href={href}
                   className="group relative block h-[400px] overflow-hidden border border-white/10"
                 >
                   <img
@@ -353,104 +351,8 @@ export default async function HomePage() {
                   </div>
                 </Link>
               </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: Featured Tour Packages */}
-      <section className="py-24 lg:py-28 bg-ivory">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="gold-divider" />
-                <span className="text-[11px] tracking-[0.24em] uppercase text-champagne font-medium">
-                  Tour Packages
-                </span>
-              </div>
-              <h2 className="font-editorial text-4xl sm:text-5xl text-midnight leading-tight">
-                Sample Itineraries &amp; Custom Holidays
-              </h2>
-              <p className="mt-3 text-sm text-charcoal/70 leading-relaxed">
-                Every itinerary can be tailored to your preferred dates, hotel
-                category, and traveller count. Sample listings shown below are
-                for demonstration until live packages are published by the team.
-              </p>
-            </div>
-            <Link
-              href="/packages"
-              className="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase text-midnight font-semibold border-b border-champagne pb-1 hover:text-champagne transition-colors self-start md:self-auto"
-            >
-              View Package Catalogue
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </Reveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
-            {featuredPackages.map((pkg, idx) => (
-              <Reveal key={pkg.id} delay={idx * 0.07}>
-                <article className="group h-full bg-white border border-midnight/10 flex flex-col hover:border-champagne/70 transition-colors">
-                  <div className="relative h-56 overflow-hidden bg-midnight">
-                    <img
-                      src={pkg.image_url}
-                      alt={pkg.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-4 left-4 flex items-center gap-2">
-                      <span className="bg-midnight/90 text-champagne px-3 py-1 text-[10px] tracking-[0.18em] uppercase">
-                        {pkg.destination}
-                      </span>
-                      {pkg.is_demo && (
-                        <span className="bg-champagne text-midnight px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase font-semibold">
-                          Sample
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="p-7 flex-1 flex flex-col">
-                    <p className="text-[11px] tracking-[0.14em] uppercase text-charcoal/60">
-                      {pkg.duration}
-                    </p>
-                    <h3 className="font-editorial text-2xl text-midnight mt-2">
-                      {pkg.title}
-                    </h3>
-                    <p className="mt-3 text-sm text-charcoal/75 leading-relaxed flex-1">
-                      {pkg.summary}
-                    </p>
-
-                    <div className="mt-5 pt-4 border-t border-midnight/10">
-                      <p className="text-[10px] tracking-[0.18em] uppercase text-charcoal/55">
-                        Starting Price
-                      </p>
-                      <p className="font-editorial text-2xl text-midnight mt-0.5">
-                        {formatPackagePrice(pkg.price, pkg.currency)}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 grid grid-cols-2 gap-3">
-                      <Link
-                        href={`/packages/${pkg.slug}`}
-                        className="inline-flex items-center justify-center px-4 py-2.5 border border-midnight/20 text-midnight text-[11px] tracking-[0.14em] uppercase font-medium hover:border-midnight transition-colors"
-                      >
-                        View Details
-                      </Link>
-                      <a
-                        href={buildPackageWhatsAppUrl(pkg.title)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-midnight text-champagne text-[11px] tracking-[0.14em] uppercase font-medium hover:bg-royal transition-colors"
-                      >
-                        <MessageCircle className="w-3.5 h-3.5" />
-                        Enquire
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

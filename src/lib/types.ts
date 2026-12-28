@@ -74,6 +74,7 @@ export interface ServiceItem {
   highlights: string[];
   imageUrl: string;
   whatsappLabel: string;
+  enquiryService: string;
 }
 
 export interface MediaAsset {
